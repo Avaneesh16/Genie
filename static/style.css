@@ -1,0 +1,325 @@
+/* Reset and base styles */
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+/* Main container */
+.chat-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Chat history area */
+.chat-history {
+    height: 600px;
+    overflow-y: auto;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* Message bubbles */
+.message {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: 70%;
+    line-height: 1.5;
+    position: relative;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.message.user {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+    background-color: #f8f9fa;
+    color: #212529;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #e9ecef;
+}
+
+.message.error {
+    background-color: #dc3545;
+    color: white;
+    margin: 16px auto;
+    text-align: center;
+}
+
+/* Controls and buttons */
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#chatForm {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#messageInput {
+    flex-grow: 1;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#messageInput:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+button {
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.voice-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #28a745;
+}
+
+.voice-btn:hover {
+    background-color: #218838;
+}
+
+.mute-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #6c757d;
+}
+
+.mute-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Preferences form styling */
+.preferences-form {
+    margin-top: 32px;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.form-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Calendar buttons */
+.calendar-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.auth-button,
+.calendar-button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.auth-button {
+    background-color: #4285f4;
+    color: white;
+}
+
+.calendar-button {
+    background-color: #34a853;
+    color: white;
+}
+
+.auth-button:hover {
+    background-color: #357abd;
+}
+
+.calendar-button:hover {
+    background-color: #2d8d47;
+}
+
+/* Calendar view */
+.calendar-view {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.calendar-date {
+    border-bottom: 1px solid #e9ecef;
+    padding: 12px 0;
+    margin-bottom: 12px;
+}
+
+.calendar-date h3 {
+    color: #495057;
+    margin: 0 0 8px 0;
+    font-size: 1.1em;
+}
+
+.calendar-event {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    margin: 4px 0;
+}
+
+.calendar-event.all-day {
+    background: #e7f5ff;
+    border-left: 4px solid #339af0;
+}
+
+.event-time {
+    min-width: 100px;
+    color: #495057;
+    font-weight: 500;
+}
+
+.event-title {
+    flex-grow: 1;
+    margin-left: 12px;
+    color: #212529;
+}
+
+.calendar-icon {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Markdown formatting in messages */
+.message.ai pre {
+    background: #f1f3f5;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.message.ai code {
+    background: #f1f3f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+/* Travel plan display */
+.travel-plan {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 8px 0;
+}
+
+.travel-plan .text {
+    font-size: 1.1em;
+    margin-bottom: 12px;
+}
+
+.travel-plan .text:first-child {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #1976d2;
+}
+
+.travel-plan div:not(:first-child) {
+    margin-left: 8px;
+}
+
+.travel-plan .date-option {
+    background: white;
+    padding: 8px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    border-left: 4px solid #2196f3;
+}
+
+.travel-plan .travel-mode {
+    color: #1976d2;
+    font-weight: 500;
+    margin: 8px 0;
+}
+
+.travel-plan .budget {
+    color: #388e3c;
+    font-weight: 500;
+}
+
+.travel-plan .time {
+    color: #f57c00;
+    font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .chat-container {
+        padding: 16px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    #chatForm {
+        flex-direction: column;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+}
